@@ -23,23 +23,64 @@ hide empty members
 abstract class Item {
   - title : String
   - catalogueNumber : String
+  - onLoan : boolean
   + getTitle() : String
   + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
+' DONE: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
+class Book extends Item implements Borrowable{
++ borrowTimeWeeks() : int
+}
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
+class DVD extends Item implements Borrowable{
++ borrowTimeWeeks() : int
+}
+
+' DONE: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
+interface Borrowable{
++ borrowTimeWeeks() : int
+}
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
+class ReferenceItem extends Item{
+    ' no interface of Borrowable
+}
+
+' DONE: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
+abstract class User{
+- id: String
++ login(): void
+}
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
+class Librarian extends User{
++ addItemCatalogue(item : Item) : void
++ waiveLateFee(member : Member): void
+}
+
+class Member extends User{
+- memberNumber : String
++ holdItem(item : Item) : Hold
++ setLateFees(fee: int) : void
++ getLateFee(): int
++ getMemberNum(): String
+}
+
+' DONE: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
+class Hold{
+- datePlaced : Date
++ getItem(item : Item) : void
++ getMember(): Member
+}
 
-' TODO: add the arrows between all of your types.
+' DONE: add the arrows between all of your types.
+Member "1" --> "*" Hold : places >
+Hold "*" --> "1" Item : reserves >
+Librarian "*" --> "*" Item : manages catalogue >
+Librarian "*" --> "1" Member : modifies fees >
 
 @enduml
