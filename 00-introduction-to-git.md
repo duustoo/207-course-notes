@@ -4,7 +4,7 @@
 
 - [Chapter 0: Working with Git in CSC207](#chapter-0-working-with-git-in-csc207)
   - [0.1. Learn Git interactively](#01-learn-git-interactively)
-  - [0.2. A mental model for Git](#02-a-mental-model-for-git)
+``    - [0.2. A mental model for Git](#02-a-mental-model-for-git)
   - [0.3. Course project expectations](#03-course-project-expectations)
   - [0.4. Feature development workflow](#04-feature-development-workflow)
   - [0.5. When something goes wrong](#05-when-something-goes-wrong)

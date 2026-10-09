@@ -2,17 +2,17 @@ public class Rectangle {
     private double width;
     private double height;
 
-    public Rectangle(double w,double h){
+    public Rectangle(double w,double h) {
         this.width=w;
         this.height=h;
     }
 
-    public double area(){
+    public double area() {
         return width*height;
     }
 
     /**
-     * scales the rectangle
+     * scales the rectangle.
      * @param factor
      */
     public void scale(double factor) {
@@ -20,7 +20,7 @@ public class Rectangle {
       height = height * factor;
     }
 
-    public boolean isLargerThan(Rectangle other){
+    public boolean isLargerThan(Rectangle other) {
         if(area() > other.area())
             return true;
         else

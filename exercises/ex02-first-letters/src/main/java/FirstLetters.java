@@ -25,7 +25,14 @@ public class FirstLetters {
      * @return the first character of each word, concatenated
      */
     public static String firstLetters(String words) {
-        // TODO: complete
-        return "";
+        // DONE: complete
+        // Precondition words is a non empty string of words seperated by single spaces
+        String new_words = "" + words.charAt(0);
+        for (int i = 0 ; i < words.length() -1 ; i ++) {
+            if  (words.charAt(i) == ' ') {
+                new_words += (words.charAt(i+1)) ;
+            }
+        }
+        return new_words;
     }
 }
