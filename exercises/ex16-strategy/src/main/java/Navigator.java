@@ -22,7 +22,8 @@ public class Navigator {
    * @param generator the direction-generating strategy to start with
    */
   public Navigator(DirectionGenerator generator) {
-    // TODO: store the strategy in the field.
+    // DONE: store the strategy in the field.
+    this.generator = generator;
   }
 
   /**
@@ -31,7 +32,8 @@ public class Navigator {
    * @param generator the new direction-generating strategy
    */
   public void setDirectionGenerator(DirectionGenerator generator) {
-    // TODO: replace the current strategy.
+    // DONE: replace the current strategy.
+    this.generator = generator;
   }
 
   /**
@@ -42,7 +44,7 @@ public class Navigator {
    * @return the directions produced by the current strategy
    */
   public String getDirections(String destination) {
-    // TODO: ask the current strategy for the directions and return them.
-    return "";
+    // DONE: ask the current strategy for the directions and return them.
+    return generator.getDirections(destination);
   }
 }
